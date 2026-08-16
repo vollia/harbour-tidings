@@ -19,78 +19,63 @@ Item {
 
     property real scaling: 1
 
-    property int _scaledFor: 0
-
     property string _style: "<style>" +
                             "a:link { color:" + Theme.highlightColor + "; }" +
                             "</style>"
 
     signal linkActivated(string link)
 
-    height: contentLabel.sourceComponent !== null ? contentLabel.height * scaling : 0
+    height: contentLabel.height * scaling
     clip: true
 
-    onWidthChanged: {
-        if (active)
-        {
-            layoutLabel.recalc();
+    function recalc() {
+        if (!active || root.width <= 0)
+            return;
+
+        layoutLabel.width = root.width;
+        layoutLabel.text = "<style>* { font-size: 1px; }</style>" + root.text;
+
+        var pWidth = layoutLabel.paintedWidth;
+        if (pWidth > 0) {
+            scaling = Math.min(1, root.width / pWidth);
+        } else {
+            scaling = 1;
+        }
+
+        contentLabel.width = root.width / scaling;
+        contentLabel.font.pixelSize = root.fontSize / scaling;
+        contentLabel.scale = scaling;
+        contentLabel.text = _style + root.text;
+
+        if (debug) {
+            console.log("RescalingRichText recalc height: " + root.height + " scaling: " + scaling);
         }
     }
 
-    onTextChanged: {
-        if (debug) console.log("rescalingRT height: " + root.height);
-        _scaledFor = 0;
-        if (active)
-        {
-            layoutLabel.recalc();
-        }
-    }
+    onWidthChanged: recalc()
+    onTextChanged: recalc()
+    onActiveChanged: recalc()
+    onFontSizeChanged: recalc()
+    onShowSourceChanged: recalc()
 
-    onActiveChanged: {
-        if (active)
-        {
-            layoutLabel.recalc();
-        }
-    }
+    Component.onCompleted: recalc()
 
     Label {
         id: layoutLabel
-
-        function recalc()
-        {
-            if (Math.ceil(parent.width) !== _scaledFor)
-            {
-                _scaledFor = Math.ceil(parent.width);
-                text = "";
-                width = parent.width;
-                // tiny font so that only images are relevant
-                text = "<style>* { font-size: 1px; }</style>" + parent.text;
-            }
-        }
 
         visible: false
         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
         textFormat: root.showSource ? Text.PlainText : Text.RichText
 
-        Component.onCompleted: {
-            if (active)
-            {
-                recalc();
-            }
-        }
-
         onPaintedWidthChanged: {
-            if (paintedWidth > 0)
-            {
-                var contentWidth = Math.floor(paintedWidth);
-                scaling = Math.min(1, parent.width / (paintedWidth + 0.0));
-                if (debug) console.log("width changed: " + root.width);
-
-                contentLabel.text = "";
-                contentLabel.width = root.width / scaling;
-                contentLabel.font.pixelSize = root.fontSize / scaling;
-                contentLabel.scale = scaling;
-                contentLabel.text = _style + root.text;
+            if (paintedWidth > 0 && root.active && root.width > 0) {
+                var newScaling = Math.min(1, root.width / paintedWidth);
+                if (newScaling !== root.scaling) {
+                    root.scaling = newScaling;
+                    contentLabel.width = root.width / root.scaling;
+                    contentLabel.font.pixelSize = root.fontSize / root.scaling;
+                    contentLabel.scale = root.scaling;
+                }
             }
         }
     }
@@ -98,17 +83,12 @@ Item {
     Label {
         id: contentLabel
 
-        scale: scaling
-
+        scale: root.scaling
         transformOrigin: Item.TopLeft
         color: root.color
         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
         textFormat: root.showSource ? Text.PlainText : Text.RichText
         smooth: true
-        Component.onCompleted: {
-          if (debug) console.log("scaling: " + scaling + " height: " + root.height);
-
-        }
 
         onLinkActivated: {
             root.linkActivated(link);

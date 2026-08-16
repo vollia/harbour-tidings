@@ -224,10 +224,24 @@ Page {
                 }
             }
             MenuItem {
-                text: qsTr("Open in browser")
+                visible: itemData && itemData.link !== ""
+                text: qsTr("Resources")
+                onClicked: pageStack.push(Qt.resolvedUrl("ResourcesPage.qml"), { "resources": resources })
+            }
+            MenuItem {
+                enabled: listview.currentIndex < listview.count - 1
+                text: enabled ? qsTr("Next")
+                              : qsTr("Already at the end")
 
                 onClicked: {
-                    Qt.openUrlExternally(itemData.link);
+                    function f()
+                    {
+                        goToItem(listview.currentIndex + 1);
+                        contentFlickable.contentY = 0;
+                        column.opacity = 1;
+                    }
+                    pulleyDown._closeAction = f;
+                    column.opacity = 0;
                 }
             }
             MenuItem {
@@ -246,56 +260,13 @@ Page {
                     column.opacity = 0;
                 }
             }
-        }
-
-        PushUpMenu {
-            id: pulleyUp
-
-            property var _closeAction
-
-            onActiveChanged: {
-                if (! active && _closeAction)
-                 {
-                     page._pullDownActivated = false;
-                     _closeAction();
-                     _closeAction = null;
-                 } else {
-                     page._pullDownActivated = true;
-                 }
-            }
-
             MenuItem {
-                enabled: listview.currentIndex < listview.count - 1
-                text: enabled ? qsTr("Next")
-                              : qsTr("Already at the end")
+                text: qsTr("Open in browser")
 
                 onClicked: {
-                    function f()
-                    {
-                        // This is captured above in onDragend
-                        //goToItem(listview.currentIndex + 1);
-                        contentFlickable.contentY = 0;
-                        column.opacity = 1;
-                    }
-                    pulleyUp._closeAction = f;
-                    column.opacity = 0;
+                    Qt.openUrlExternally(itemData.link);
                 }
             }
-            /*MenuItem {
-                enabled: _nextOfFeed !== -1
-                text: "<" + feedName[itemData.source] + ">"
-
-                onClicked: {
-                    function f()
-                    {
-                        goToItem(_nextOfFeed);
-                        contentFlickable.contentY = 0;
-                        column.opacity = 1;
-                    }
-                    pulleyUp._closeAction = f;
-                    column.opacity = 0;
-                }
-            }*/
         }
 
         Column {

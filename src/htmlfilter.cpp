@@ -241,12 +241,6 @@ QPair<QString, QStringList> HtmlFilter::filter(const QString& html,
 
     QString filtered = htmlSed.toString().trimmed();
 
-    if (filtered.size() > 1024 * 100)
-    {
-        qDebug() << "Article exceeds 100k after sanitizing. Cropping off.";
-        filtered = filtered.left(1024 * 100);
-    }
-
     QStringList images = imageModifier.images().toList();
     images.sort(Qt::CaseInsensitive);
     //qDebug() << "AFTER" << filtered;
