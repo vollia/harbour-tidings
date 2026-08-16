@@ -528,77 +528,77 @@
 <context>
     <name>SlideShowViewPage</name>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="85"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="90"/>
         <source>Audio</source>
         <translation>Ljud</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="87"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="92"/>
         <source>Image</source>
         <translation>Bild</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="89"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="94"/>
         <source>Video</source>
         <translation>Film</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="91"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="96"/>
         <source>PDF document</source>
         <translation>PDF-dokument</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="229"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="256"/>
         <source>Previous</source>
         <translation>Föregående</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="230"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="257"/>
         <source>Already at the beginning</source>
         <translation>Du är redan i början</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="263"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="239"/>
         <source>Next</source>
         <translation>Nästa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="264"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="240"/>
         <source>Already at the end</source>
         <translation>Du är redan i slutet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="295"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="233"/>
         <source>Resources</source>
         <translation>Resurser</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="433"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="404"/>
         <source>(%1 seconds)</source>
         <translation>(%1 sekunder)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="454"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="425"/>
         <source>Load images</source>
         <translation>Läs in bilder</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="525"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="500"/>
         <source>Short article</source>
         <translation>Kort artikel</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="526"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="501"/>
         <source>Full article</source>
         <translation>Fullständig artikel</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="557"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="532"/>
         <source>Website</source>
         <translation>Webbsida</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="602"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="577"/>
         <source>Media</source>
         <translation>Media</translation>
     </message>
@@ -768,52 +768,57 @@
         <translation>PDF-dokument</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="227"/>
+        <location filename="../qml/pages/ViewPage.qml" line="264"/>
         <source>Open in browser</source>
         <translation>Öppna i webbläsaren</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="235"/>
+        <location filename="../qml/pages/ViewPage.qml" line="249"/>
         <source>Previous</source>
         <translation>Föregående</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="236"/>
+        <location filename="../qml/pages/ViewPage.qml" line="250"/>
         <source>Already at the beginning</source>
         <translation>Du är redan i början</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="269"/>
+        <location filename="../qml/pages/ViewPage.qml" line="233"/>
         <source>Next</source>
         <translation>Nästa</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="270"/>
+        <location filename="../qml/pages/ViewPage.qml" line="228"/>
+        <source>Resources</source>
+        <translation type="unfinished">Resurser</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ViewPage.qml" line="234"/>
         <source>Already at the end</source>
         <translation>Du är redan i slutet</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="412"/>
+        <location filename="../qml/pages/ViewPage.qml" line="383"/>
         <source>(%1 seconds)</source>
         <translation>(%1 sekunder)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="488"/>
+        <location filename="../qml/pages/ViewPage.qml" line="459"/>
         <source>Short article</source>
         <translation>Kort artikel</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="489"/>
+        <location filename="../qml/pages/ViewPage.qml" line="460"/>
         <source>Full article</source>
         <translation>Fullständig artikel</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="520"/>
+        <location filename="../qml/pages/ViewPage.qml" line="491"/>
         <source>Website</source>
         <translation>Webbsida</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="566"/>
+        <location filename="../qml/pages/ViewPage.qml" line="537"/>
         <source>Media</source>
         <translation>Media</translation>
     </message>

@@ -25,6 +25,11 @@ Page {
     property real _pageMargin: (width > height) ? Theme.paddingLarge * 2
                                                 : Theme.paddingLarge
     property int bodyHeight
+    onBodyHeightChanged: {
+        if (typeof view !== "undefined" && view !== null && view.height < page.bodyHeight + 200) {
+            view.height = page.bodyHeight + 200
+        }
+    }
 
     function previousItem() {
         if (listview.currentIndex > 0) {
@@ -220,7 +225,29 @@ Page {
                 {
                     _closeAction();
                     _closeAction = null;
-                } else {
+                }
+            }
+
+            MenuItem {
+                visible: itemData && itemData.link !== ""
+                text: qsTr("Resources")
+                onClicked: pageStack.push(Qt.resolvedUrl("ResourcesPage.qml"), { "resources": resources })
+            }
+
+            MenuItem {
+                enabled: listview.currentIndex < listview.count - 1
+                text: enabled ? qsTr("Next")
+                              : qsTr("Already at the end")
+
+                onClicked: {
+                    function f()
+                    {
+                        goToItem(listview.currentIndex + 1);
+                        contentFlickable.contentY = 0;
+                        column.opacity = 1;
+                    }
+                    pulleyDown._closeAction = f;
+                    column.opacity = 0;
                 }
             }
 
@@ -238,62 +265,6 @@ Page {
                     pulleyDown._closeAction = f;
                     column.opacity = 0;
                 }
-            }
-        }
-
-        PushUpMenu {
-            id: pulleyUp
-
-            property var _closeAction
-
-            onActiveChanged: {
-                if (! active && _closeAction)
-                {
-                    page._pullDownActivated = false;
-                    _closeAction();
-                    _closeAction = null;
-                } else {
-                    page._pullDownActivated = true;
-                }
-
-            }
-
-            MenuItem {
-                enabled: listview.currentIndex < listview.count - 1
-                text: enabled ? qsTr("Next")
-                              : qsTr("Already at the end")
-
-                onClicked: {
-                    function f()
-                    {
-                        goToItem(listview.currentIndex + 1);
-                        contentFlickable.contentY = 0;
-                        column.opacity = 1;
-                    }
-                    pulleyUp._closeAction = f;
-                    column.opacity = 0;
-                    page._pullDownActivated = true;
-                }
-            }
-            /*MenuItem {
-                enabled: _nextOfFeed !== -1
-                text: "<" + feedName[itemData.source] + ">"
-
-                onClicked: {
-                    function f()
-                    {
-                        goToItem(_nextOfFeed);
-                        contentFlickable.contentY = 0;
-                        column.opacity = 1;
-                    }
-                    pulleyUp._closeAction = f;
-                    column.opacity = 0;
-                }
-            }*/
-            MenuItem {
-                visible: itemData.link !== ""
-                text: qsTr("Resources")
-                onClicked: pageStack.push(Qt.resolvedUrl("ResourcesPage.qml"), { "resources": resources })
             }
         }
 
@@ -470,6 +441,10 @@ Page {
                     color: Theme.primaryColor
                     //fontSize: Theme.fontSizeSmall * (configFontScale.value / 100.0)
                     text: htmlFilter.htmlFiltered
+                    onHeightChanged: {
+                        page.bodyHeight = body.height
+                        if (debug) console.debug("RRT onHeightChanged Height: " + body.height)
+                    }
                     onYChanged: {
                         page.bodyHeight = body.height
                         if (debug) console.debug("RRT onYchanged Height: " + body.height)

@@ -530,77 +530,77 @@
 <context>
     <name>SlideShowViewPage</name>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="85"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="90"/>
         <source>Audio</source>
         <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="87"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="92"/>
         <source>Image</source>
         <translation>Immagine</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="89"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="94"/>
         <source>Video</source>
         <translation>Vídeo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="91"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="96"/>
         <source>PDF document</source>
         <translation>Documento PDF</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="229"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="256"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="230"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="257"/>
         <source>Already at the beginning</source>
         <translation>Sei già all&apos;inizio</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="263"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="239"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="264"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="240"/>
         <source>Already at the end</source>
         <translation>Sei già alla fine</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="295"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="233"/>
         <source>Resources</source>
         <translation>Risorse</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="433"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="404"/>
         <source>(%1 seconds)</source>
         <translation>(%1 secondi)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="454"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="425"/>
         <source>Load images</source>
         <translation>Carica immagini</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="525"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="500"/>
         <source>Short article</source>
         <translation>Collassa articolo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="526"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="501"/>
         <source>Full article</source>
         <translation>Espandi articolo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="557"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="532"/>
         <source>Website</source>
         <translation>Sito web</translation>
     </message>
     <message>
-        <location filename="../qml/pages/SlideShowViewPage.qml" line="602"/>
+        <location filename="../qml/pages/SlideShowViewPage.qml" line="577"/>
         <source>Media</source>
         <translation>Media</translation>
     </message>
@@ -770,52 +770,57 @@
         <translation>Documento PDF</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="227"/>
+        <location filename="../qml/pages/ViewPage.qml" line="264"/>
         <source>Open in browser</source>
         <translation>Apri nel browser</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="235"/>
+        <location filename="../qml/pages/ViewPage.qml" line="249"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="236"/>
+        <location filename="../qml/pages/ViewPage.qml" line="250"/>
         <source>Already at the beginning</source>
         <translation>Sei già all&apos;inizio</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="269"/>
+        <location filename="../qml/pages/ViewPage.qml" line="233"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="270"/>
+        <location filename="../qml/pages/ViewPage.qml" line="228"/>
+        <source>Resources</source>
+        <translation type="unfinished">Risorse</translation>
+    </message>
+    <message>
+        <location filename="../qml/pages/ViewPage.qml" line="234"/>
         <source>Already at the end</source>
         <translation>Sei già alla fine</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="412"/>
+        <location filename="../qml/pages/ViewPage.qml" line="383"/>
         <source>(%1 seconds)</source>
         <translation>(%1 secondi)</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="488"/>
+        <location filename="../qml/pages/ViewPage.qml" line="459"/>
         <source>Short article</source>
         <translation>Collassa articolo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="489"/>
+        <location filename="../qml/pages/ViewPage.qml" line="460"/>
         <source>Full article</source>
         <translation>Espandi articolo</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="520"/>
+        <location filename="../qml/pages/ViewPage.qml" line="491"/>
         <source>Website</source>
         <translation>Sito web</translation>
     </message>
     <message>
-        <location filename="../qml/pages/ViewPage.qml" line="566"/>
+        <location filename="../qml/pages/ViewPage.qml" line="537"/>
         <source>Media</source>
         <translation>Media</translation>
     </message>
